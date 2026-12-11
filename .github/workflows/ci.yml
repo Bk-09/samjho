@@ -1,0 +1,22 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard - no real documents tracked
+        run: |
+          if [ -n "$(git ls-files eval/real)" ]; then echo "eval/real is tracked"; exit 1; fi
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - run: dart run melos run analyze
+      - run: dart run melos run test
+      - run: dart run melos run eval

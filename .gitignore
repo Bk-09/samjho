@@ -1,0 +1,18 @@
+.dart_tool/
+.packages
+build/
+.idea/
+.vscode/*
+!.vscode/settings.json
+*.iml
+local.properties
+.flutter-plugins*
+# secrets / signing
+google-services.json
+GoogleService-Info.plist
+key.properties
+*.jks
+*.keystore
+.env*
+# real documents: never committed
+eval/real/

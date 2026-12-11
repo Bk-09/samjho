@@ -1,0 +1,37 @@
+name: samjho_workspace
+publish_to: none
+environment:
+  sdk: ^3.9.0
+workspace:
+  - apps/samjho_app
+  - packages/samjho_core
+  - packages/samjho_providers
+  - packages/module_reports
+  - packages/module_contracts
+  - eval
+dev_dependencies:
+  melos: ^8.0.0
+melos:
+  name: samjho
+  scripts:
+    analyze:
+      description: Analyze every package
+      exec:
+        command: flutter analyze --fatal-infos
+    test:flutter:
+      description: Flutter package tests
+      exec:
+        command: flutter test
+      packageFilters:
+        flutter: true
+        dirExists: test
+    test:dart:
+      description: Pure Dart package tests
+      exec:
+        command: dart test
+      packageFilters:
+        flutter: false
+        dirExists: test
+    test:
+      steps: [test:flutter, test:dart]
+    eval: dart run eval/run_eval.dart

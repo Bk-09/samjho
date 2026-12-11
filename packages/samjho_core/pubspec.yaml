@@ -1,0 +1,9 @@
+name: samjho_core
+description: Samjho engine - models, interfaces, pipeline. Pure Dart.
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.9.0
+dev_dependencies:
+  test: any
+  very_good_analysis: ^10.0.0
