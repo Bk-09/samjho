@@ -7,6 +7,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      - run: flutter build apk --debug
+        working-directory: apps/samjho_app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: samjho-debug-apk
+          path: apps/samjho_app/build/app/outputs/flutter-apk/app-debug.apk
       - uses: actions/checkout@v4
       - name: Guard - no real documents tracked
         run: |
